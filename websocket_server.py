@@ -46,8 +46,13 @@ async def websocket_handler(request):
     
     return ws
 
+def index_serve(request):
+    return web.FileResponse(os.path.join(PUBLIC_FOLDER,'index.html'))
+
 app = web.Application()
 app.router.add_get('/ws', websocket_handler)
+app.router.add_get('/', index_serve)
+app.router.add_static('/', PUBLIC_FOLDER, show_index=False)
 
 async def main():
     asyncio.create_task(send_media_info())
