@@ -8,12 +8,16 @@
 </head>
 <body>
     <div id="app">
-        <h1>Real-Time Media Information</h1>
+        <h2>Media Info</h2>
         <div id="media-info">
-            <p><strong>Title:</strong> <span id="title">Loading...</span></p>
-            <p><strong>Artist:</strong> <span id="artist">Loading...</span></p>
-            <p><strong>Album:</strong> <span id="album">Loading...</span></p>
-            <p><strong>Playback Status:</strong> <span id="playback-status">Loading...</span></p>
+            <p><span class="label">Title:</span> <span id="title">—</span></p>
+            <p><span class="label">Artist:</span> <span id="artist">—</span></p>
+            <p><span class="label">Album:</span> <span id="album">—</span></p>
+            <p><span class="label">Status:</span> <span id="playback-status">Loading...</span></p>
+        </div>
+        <div id="media-control">
+            <button id="play-btn">▶ Play</button>
+            <button id="pause-btn">⏸ Pause</button>
         </div>
     </div>
     <script src="script.js"></script>
