@@ -40,6 +40,26 @@ function connect() {
     };
 }
 
+function bindControlButton(buttonId, action, socket) {
+    const button = document.getElementById(buttonId);
+    if (!button) {
+        console.warn(`Button with id "${buttonId}" not found`);
+        return;
+    }
+
+    button.addEventListener("click", () => {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({
+                type: "control",
+                action
+            }));
+            // console.info(`Sent ${action} command`);
+        } else {
+            console.warn("WebSocket not connected");
+        }
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     connect();
 
@@ -54,4 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     //         }
     //     });
     // }
+
+    bindControlButton("play-btn", "play", socket);
+    bindControlButton("pause-btn", "pause", socket);
 });
