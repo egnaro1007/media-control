@@ -6,20 +6,19 @@
     <title>Media WebSocket App</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <div id="app">
-        <h2>Media Info</h2>
-        <div id="media-info">
-            <p><span class="label">Title:</span> <span id="title">—</span></p>
-            <p><span class="label">Artist:</span> <span id="artist">—</span></p>
-            <p><span class="label">Album:</span> <span id="album">—</span></p>
-            <p><span class="label">Status:</span> <span id="playback-status">Loading...</span></p>
+    <body>
+        <div id="app">
+            <h2>Media Info</h2>
+            <div id="media-info">
+                <p><span class="label">Title:</span> <span id="title">—</span></p>
+                <p><span class="label">Artist:</span> <span id="artist">—</span></p>
+                <p><span class="label">Album:</span> <span id="album">—</span></p>
+                <p><span class="label">Status:</span> <span id="playback-status">Loading...</span></p>
+            </div>
+            <div id="media-control">
+                <button id="toggle-btn">Connecting ...</button>
+            </div>
         </div>
-        <div id="media-control">
-            <button id="play-btn">▶ Play</button>
-            <button id="pause-btn">⏸ Pause</button>
-        </div>
-    </div>
-    <script src="script.js"></script>
-</body>
+        <script src="script.js"></script>
+    </body>
 </html>
