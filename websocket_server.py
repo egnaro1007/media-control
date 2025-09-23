@@ -55,7 +55,7 @@ async def handle_control(ws, data):
         if action in control_actions:
             await control_actions[action](media_control, value)
 
-            send_media_info()
+            await send_media_info()
         else:
             await ws.send_str(json.dumps({
                 "type": "error",
