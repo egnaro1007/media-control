@@ -6,6 +6,7 @@ function connect() {
     const artistEl = document.getElementById("artist");
     const albumEl = document.getElementById("album");
     const statusEl = document.getElementById("playback-status");
+    const playpauseBtnEl = document.getElementById("toggle-btn");
 
     socket = new WebSocket(`ws://${location.host}/ws`);
 
@@ -21,7 +22,17 @@ function connect() {
             titleEl.textContent = data.title || "Unknown";
             artistEl.textContent = data.artist || "Unknown";
             albumEl.textContent = data.album || "Unknown";
+            
+            currentStatus = data.status
             statusEl.textContent = data.status || "Unknown";
+
+             if (currentStatus === 4) { // Playing
+                playpauseBtnEl.textContent = "⏸ Pause";
+            } else if (currentStatus === 5) { // Paused
+                playpauseBtnEl.textContent = "▶ Play";
+            }  else {
+                playpauseBtnEl.textContent = "Play Something!";
+            }
         } catch (err) {
             console.error("Invalid JSON:", err);
         }
