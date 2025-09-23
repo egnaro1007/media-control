@@ -26,7 +26,7 @@ function connect() {
             currentStatus = data.status
             statusEl.textContent = data.status || "Unknown";
 
-             if (currentStatus === 4) { // Playing
+            if (currentStatus === 4) { // Playing
                 playpauseBtnEl.textContent = "⏸ Pause";
             } else if (currentStatus === 5) { // Paused
                 playpauseBtnEl.textContent = "▶ Play";
@@ -73,8 +73,8 @@ function bindControlButton(buttonId, action) {
 document.addEventListener("DOMContentLoaded", () => {
     connect();
 
-    bindControlButton("play-btn", "play");
-    bindControlButton("pause-btn", "pause");
     bindControlButton("toggle-btn", "playpause");
+    bindControlButton("next-btn", "next");
+    bindControlButton("prev-btn", "previous");
 });
 
