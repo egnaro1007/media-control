@@ -1,3 +1,6 @@
+async def play_pause():
+    raise NotImplementedError("play_pause() not implemented yet")
+
 async def play():
     raise NotImplementedError("play() not implemented yet")
 

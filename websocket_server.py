@@ -11,6 +11,7 @@ clients = set()
 PUBLIC_FOLDER = "public"
 
 control_actions = {
+    "playpause": lambda mc, v:mc.play_pause(),
     "play": lambda mc, v: mc.play(),
     "pause": lambda mc, v: mc.pause(),
     "next": lambda mc, v: mc.next_track(),
