@@ -22,25 +22,28 @@ control_actions = {
 
 
 async def send_media_info():
-    while True:
-        try:
-            info = await media_info.get_media_info()
-            if info and clients:
-                msg = json.dumps(info)
-                dead = []
-                for ws in clients:
-                    try:
-                        if ws.closed:
-                            dead.append(ws)
-                        else:
-                            await ws.send_str(msg)
-                    except:
+    try:
+        info = await media_info.get_media_info()
+        if info and clients:
+            msg = json.dumps(info)
+            dead = []
+            for ws in clients:
+                try:
+                    if ws.closed:
                         dead.append(ws)
+                    else:
+                        await ws.send_str(msg)
+                except:
+                    dead.append(ws)
 
-                for ws in dead:
-                    clients.discard(ws)
-        except Exception as e:
-            print("send_media_info error:", e)
+            for ws in dead:
+                clients.discard(ws)
+    except Exception as e:
+        print("send_media_info error:", e)
+
+async def send_media_info_loop():
+    while True:
+        await send_media_info()
         await asyncio.sleep(0.5)
 
 
@@ -51,6 +54,8 @@ async def handle_control(ws, data):
     try:
         if action in control_actions:
             await control_actions[action](media_control, value)
+
+            send_media_info()
         else:
             await ws.send_str(json.dumps({
                 "type": "error",
@@ -58,18 +63,12 @@ async def handle_control(ws, data):
             }))
             return
 
-        # Success ACK
-        await ws.send_str(json.dumps({
-            "type": "ack",
-            "action": action,
-            "status": "ok"
-        }))
     except Exception as e:
-        print("Control handler error:", e)
         await ws.send_str(json.dumps({
             "type": "error",
             "error": str(e)
         }))
+
 
 
 async def websocket_handler(request):
@@ -114,7 +113,7 @@ def create_app():
 
 async def main():
     app = create_app()
-    asyncio.create_task(send_media_info())
+    asyncio.create_task(send_media_info_loop())
     runner = web.AppRunner(app)
     await runner.setup()
     site = web.TCPSite(runner, "0.0.0.0", 8080)
