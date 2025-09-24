@@ -1,5 +1,7 @@
 from winkey import press_key
 
+import winkey
+
 VK_MEDIA_PLAY_PAUSE = 0xB3
 VK_MEDIA_NEXT_TRACK = 0xB0
 VK_MEDIA_PREV_TRACK = 0xB1
@@ -19,8 +21,8 @@ async def next_track():
 async def previous_track():
     await press_key(VK_MEDIA_PREV_TRACK)
 
-async def set_volume(level=None):
-    raise NotImplementedError("set_volume() not implemented yet")
+async def set_volume(level=0):
+    winkey.set_volume(level)
 
 async def seek(position=None):
     raise NotImplementedError("seek() not implemented yet")

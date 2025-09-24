@@ -16,7 +16,7 @@ control_actions = {
     "pause": lambda mc, v: mc.pause(),
     "next": lambda mc, v: mc.next_track(),
     "previous": lambda mc, v: mc.previous_track(),
-    "volume": lambda mc, v: mc.set_volume(v),
+    "volume": lambda mc, v: mc.set_volume(int(v)),
     "seek": lambda mc, v: mc.seek(v),
 }
 
