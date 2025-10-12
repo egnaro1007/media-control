@@ -15,10 +15,15 @@
                 <p><span class="label">Album:</span> <span id="album">—</span></p>
                 <p><span class="label">Status:</span> <span id="playback-status">Loading...</span></p>
             </div>
-            <div id="media-control">
+            <div id="media-control" class="control-box">
                 <button id="prev-btn">Previous</button>
                 <button id="toggle-btn">Connecting ...</button>
                 <button id="next-btn">Next</button>
+            </div>
+            <div id="volume-control" class="control-box">
+                <button id="volume-down-btn">-</button>
+                <input id="volume" type="range" id="volume" min="0" max="100" value="50" step="1">
+                <button id="volume-up-btn">+</button>
             </div>
         </div>
         <script src="script.js"></script>

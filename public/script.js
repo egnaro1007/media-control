@@ -1,11 +1,13 @@
 let socket;
 let reconnectDelay = 1000;
+let currentVolume;
 
 function connect() {
     const titleEl = document.getElementById("title");
     const artistEl = document.getElementById("artist");
     const albumEl = document.getElementById("album");
     const statusEl = document.getElementById("playback-status");
+    const volumeEl = document.getElementById('volume');
     const playpauseBtnEl = document.getElementById("toggle-btn");
 
     socket = new WebSocket(`ws://${location.host}/ws`);
@@ -22,6 +24,10 @@ function connect() {
             titleEl.textContent = data.title || "Unknown";
             artistEl.textContent = data.artist || "Unknown";
             albumEl.textContent = data.album || "Unknown";
+
+            currentVolume = Number.isNaN(parseInt(data.volume)) ? 0 : parseInt(data.volume);
+            volumeEl.setAttribute("value", currentVolume);
+            volumeEl.dispatchEvent(new Event('input'));
             
             currentStatus = data.status
             statusEl.textContent = data.status || "Unknown";
@@ -51,7 +57,7 @@ function connect() {
     };
 }
 
-function bindControlButton(buttonId, action) {
+function bindControlButton(buttonId, action, value) {
     const button = document.getElementById(buttonId);
     if (!button) {
         console.warn(`Button with id "${buttonId}" not found`);
@@ -62,7 +68,8 @@ function bindControlButton(buttonId, action) {
         if (socket && socket.readyState === WebSocket.OPEN) {
             socket.send(JSON.stringify({
                 type: "control",
-                action
+                action,
+                value
             }));
         } else {
             console.error("WebSocket not connected");
@@ -76,5 +83,11 @@ document.addEventListener("DOMContentLoaded", () => {
     bindControlButton("toggle-btn", "playpause");
     bindControlButton("next-btn", "next");
     bindControlButton("prev-btn", "previous");
+    bindControlButton("volume-down-btn", "volumechange", "-1");
+    bindControlButton("volume-up-btn", "volumechange", "1");
+
+    // bindControlButton("volume-10-btn", "volume", "10");
+    // bindControlButton("volume-50-btn", "volume", "50");
+    // bindControlButton("volume-100-btn", "volume", "100");
 });
 

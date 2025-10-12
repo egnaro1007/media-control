@@ -24,5 +24,11 @@ async def previous_track():
 async def set_volume(level=0):
     winkey.set_volume(level)
 
+async def change_volume(value):
+    new_volume = winkey.get_volume() + value
+    new_volume = max(0, new_volume)
+    new_volume = min(new_volume, 100)
+    winkey.set_volume(new_volume)
+
 async def seek(position=None):
     raise NotImplementedError("seek() not implemented yet")

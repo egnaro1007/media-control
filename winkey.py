@@ -35,4 +35,14 @@ def set_volume(level: int):
     volume = cast(interface, POINTER(IAudioEndpointVolume))
     
     volume.SetMasterVolumeLevelScalar(level / 100.0, None)
-    print(f"Volume set to {level}%")
+
+def get_volume():
+    devices = AudioUtilities.GetSpeakers()
+    interface = devices.Activate(
+        IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
+    
+    volume = cast(interface, POINTER(IAudioEndpointVolume))
+
+    level = volume.GetMasterVolumeLevelScalar() * 100
+
+    return round(level)

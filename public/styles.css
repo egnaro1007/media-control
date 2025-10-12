@@ -27,7 +27,7 @@ p {
     font-weight: bold;
 }
 
-#media-control {
+.control-box {
     margin-top: 12px;
     text-align: center;
 }

@@ -17,6 +17,7 @@ control_actions = {
     "next": lambda mc, v: mc.next_track(),
     "previous": lambda mc, v: mc.previous_track(),
     "volume": lambda mc, v: mc.set_volume(int(v)),
+    "volumechange": lambda mc, v: mc.change_volume(int(v)),
     "seek": lambda mc, v: mc.seek(v),
 }
 
@@ -24,8 +25,9 @@ control_actions = {
 async def send_media_info():
     try:
         info = await media_info.get_media_info()
+        volume = media_info.get_volume_level_scalar()
         if info and clients:
-            msg = json.dumps(info)
+            msg = json.dumps({ **info, 'volume':volume })
             dead = []
             for ws in clients:
                 try:
@@ -100,7 +102,7 @@ async def websocket_handler(request):
     return ws
 
 
-def index_serve(request):
+async def index_serve(request):
     return web.FileResponse(os.path.join(PUBLIC_FOLDER, "index.html"))
 
 
